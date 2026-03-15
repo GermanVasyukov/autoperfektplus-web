@@ -1352,8 +1352,10 @@
 
         <div class="card">
           <h3>Rychlý formulář</h3>
+          <p class="muted">Odeslání probíhá přes server (PHP), funguje na mobilu i počítači.</p>
 
-          <form class="form" id="leadForm">
+          <form class="form" id="leadForm" action="send.php" method="POST">
+            <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute; left:-9999px; height:0; width:0; opacity:0;">
             <div class="row">
               <input id="name" name="name" placeholder="Jméno" autocomplete="name" required />
               <input id="phone" name="phone" placeholder="Telefon" autocomplete="tel" required />
@@ -1371,6 +1373,7 @@
 
             <button class="btn btn-primary" type="submit">✅ Odeslat poptávku</button>
             <div class="small">Odesláním souhlasíte se zpracováním údajů pro účely vyřízení poptávky.</div>
+            <div class="small" id="formStatus" style="display:none; color:var(--ok); font-weight:900;">Děkujeme, poptávka byla odeslána.</div>
           </form>
         </div>
       </div>
@@ -1564,32 +1567,19 @@
       observer.observe(aboutCounters[0]);
     }
 
-    // Form -> mailto
-    document.getElementById("leadForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const topic = document.getElementById("topic").value;
-      const msg = document.getElementById("msg").value.trim();
-
-      const subject = encodeURIComponent(`Poptávka PDR – ${topic}`);
-      const body = encodeURIComponent(
-`Dobrý den,
-mám zájem o: ${topic}
-
-Jméno: ${name}
-Telefon: ${phone}
-E-mail: ${email || "-"}
-
-Popis poškození:
-${msg}
-
-Děkuji.`
-      );
-
-      window.location.href = `mailto:info@autoperfektplus.cz?subject=${subject}&body=${body}`;
-    });
+    // Form status (PHP redirect)
+    const statusEl = document.getElementById("formStatus");
+    if (statusEl) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("sent") === "1") {
+        statusEl.style.display = "block";
+      }
+      if (params.get("error") === "1") {
+        statusEl.textContent = "Odeslání se nezdařilo. Zkuste to prosím znovu.";
+        statusEl.style.display = "block";
+        statusEl.style.color = "#fca5a5";
+      }
+    }
   </script>
 </body>
 </html>
