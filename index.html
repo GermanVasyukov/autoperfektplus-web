@@ -463,6 +463,29 @@
     }
     .card h3{ margin:0 0 6px; font-size:18px; letter-spacing:-.2px; }
     .card p{ margin:0; color:var(--muted); font-weight:650; }
+    .about-card{
+      text-align:center;
+      display:grid;
+      gap:10px;
+    }
+    .about-number{
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 950;
+      letter-spacing:-1px;
+      color: var(--silver1);
+    }
+    .about-number .suffix{
+      font-size: .38em;
+      font-weight: 900;
+      color: var(--muted);
+      margin-left:6px;
+      letter-spacing:.3px;
+      vertical-align: 18%;
+    }
+    .about-lead{
+      font-weight: 850;
+      color: var(--text);
+    }
     .tagrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
     .tag{
       font-size:12px;
@@ -904,10 +927,10 @@
   <div class="subnav">
     <div class="container">
       <nav aria-label="Sekce stránky">
+        <a href="#o-nas">O nás</a>
         <a href="#sluzby">Služby</a>
         <a href="#pdr">Co je PDR</a>
         <a href="#cenik">Ceník</a>
-        <a href="#o-nas">O nás</a>
         <a href="#galerie">Galerie</a>
         <a href="#faq">FAQ</a>
         <a href="#kontakt">Kontakt</a>
@@ -989,6 +1012,29 @@
       </div>
     </div>
   </main>
+
+  <section id="o-nas">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>O nás</h2>
+          <p>Na trhu jsme dlouhodobě a specializujeme se výhradně na PDR opravy bez lakování.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card about-card">
+          <div class="about-number" data-count="13" data-suffix=" let">0</div>
+          <div class="about-lead">13 let zkušeností v PDR</div>
+          <p>Opravujeme promáčkliny bez lakování již 13 let. Díky praxi a specializovaným nástrojům dokážeme vrátit plech do původního tvaru rychle a precizně.</p>
+        </div>
+        <div class="card about-card">
+          <div class="about-number" data-count="20000" data-suffix="+">0</div>
+          <div class="about-lead">Více než 20 000 opravených aut</div>
+          <p>Máme za sebou tisíce zakázek – od drobných parkovacích ťukanců až po komplexní opravy po krupobití. Zákazník vždy ví dopředu cenu i termín.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Services -->
   <section id="sluzby">
@@ -1190,27 +1236,6 @@
   </section>
 
   <!-- Gallery -->
-  <section id="o-nas">
-    <div class="container">
-      <div class="section-title">
-        <div>
-          <h2>O nás</h2>
-          <p>Na trhu jsme dlouhodobě a specializujeme se výhradně na PDR opravy bez lakování.</p>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3>13 let zkušeností v PDR</h3>
-          <p>Opravujeme promáčkliny bez lakování již 13 let. Díky praxi a specializovaným nástrojům dokážeme vrátit plech do původního tvaru rychle a precizně.</p>
-        </div>
-        <div class="card">
-          <h3>Více než 20 000 opravených aut</h3>
-          <p>Máme za sebou tisíce zakázek – od drobných parkovacích ťukanců až po komplexní opravy po krupobití. Zákazník vždy ví dopředu cenu i termín.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="galerie">
     <div class="container">
       <div class="section-title">
@@ -1506,6 +1531,38 @@
         observer.observe(parentCard);
       }
     });
+
+    // O nas: animovane pocitadla pri zobrazeni sekce
+    const aboutCounters = document.querySelectorAll(".about-number[data-count]");
+    if (aboutCounters.length && "IntersectionObserver" in window) {
+      const formatter = new Intl.NumberFormat("cs-CZ");
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const startCount = (el) => {
+        const target = Number(el.dataset.count || "0");
+        const suffix = el.dataset.suffix || "";
+        const duration = 900;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const value = Math.round(target * easeOut(p));
+          el.innerHTML = `${formatter.format(value)}<span class="suffix">${suffix}</span>`;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          aboutCounters.forEach((el) => {
+            if (el.dataset.animated === "true") return;
+            el.dataset.animated = "true";
+            startCount(el);
+          });
+          obs.disconnect();
+        });
+      }, { threshold: 0.4 });
+      observer.observe(aboutCounters[0]);
+    }
 
     // Form -> mailto
     document.getElementById("leadForm").addEventListener("submit", (e) => {
