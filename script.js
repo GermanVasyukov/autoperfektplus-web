@@ -25,6 +25,33 @@ menu?.querySelectorAll('a').forEach((link) => {
   });
 });
 
+const header = document.querySelector('.header');
+let previousScrollY = window.scrollY;
+let headerTicking = false;
+
+function updateHeader() {
+  const currentScrollY = Math.max(window.scrollY, 0);
+  const menuIsOpen = menuButton?.getAttribute('aria-expanded') === 'true';
+  header?.classList.toggle('is-scrolled', currentScrollY > 8);
+
+  if (currentScrollY < 24 || menuIsOpen) {
+    header?.classList.remove('is-hidden');
+  } else if (currentScrollY > previousScrollY + 4) {
+    header?.classList.add('is-hidden');
+  } else if (currentScrollY < previousScrollY - 4) {
+    header?.classList.remove('is-hidden');
+  }
+
+  previousScrollY = currentScrollY;
+  headerTicking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (headerTicking) return;
+  headerTicking = true;
+  requestAnimationFrame(updateHeader);
+}, { passive: true });
+
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
 

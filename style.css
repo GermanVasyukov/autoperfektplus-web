@@ -20,9 +20,11 @@ button { color: inherit; }
 .container { width: min(var(--container), calc(100% - 40px)); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-.header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(220,228,232,.85); backdrop-filter: blur(16px); }
+.header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid rgba(220,228,232,.85); backdrop-filter: blur(16px); transition: transform .28s ease, box-shadow .28s ease; will-change: transform; }
+.header.is-hidden { transform: translateY(-101%); }
+.header.is-scrolled { box-shadow: 0 8px 24px rgba(11,31,51,.08); }
 .navigation { min-height: 86px; display: flex; align-items: center; gap: 28px; }
-.logo { width: 220px; height: 70px; flex: 0 0 auto; display: flex; align-items: center; }
+.logo { width: 255px; height: 84px; flex: 0 0 auto; display: flex; align-items: center; }
 .logo img { width: 100%; height: 100%; object-fit: contain; }
 nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
 nav a { color: #52616d; font-size: 14px; font-weight: 700; transition: color .2s; }
@@ -197,7 +199,7 @@ h1 strong { color: var(--cyan); }
 
 @media (max-width: 720px) {
   .container { width: min(var(--container), calc(100% - 28px)); }
-  .logo { width: 170px; height: 56px; }
+  .logo { width: 190px; height: 72px; }
   .button-small { width: 45px; height: 45px; padding: 0; }
   .button-small span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
   .button-small .button-icon { display: block; color: var(--white); }
