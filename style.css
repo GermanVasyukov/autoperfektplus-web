@@ -103,11 +103,34 @@ h1 strong { color: var(--cyan); }
 .comparison figure:hover img { transform: scale(1.025); }
 .comparison figcaption { position: absolute; top: 18px; left: 18px; padding: 9px 13px; color: var(--white); background: rgba(11,31,51,.82); border-radius: 6px; backdrop-filter: blur(10px); font-size: 13px; font-weight: 700; }
 
-.contact-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 70px; padding: 64px; color: var(--white); background: linear-gradient(115deg,var(--navy),#123957); border-radius: 20px; }
+.contact-box { position: relative; overflow: hidden; display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 58px; padding: 64px; color: var(--white); background: linear-gradient(115deg,var(--navy),#123957); border-radius: 20px; }
 .contact-box::after { content: ""; position: absolute; right: -90px; top: -100px; width: 280px; height: 280px; border: 60px solid rgba(0,184,200,.09); border-radius: 50%; }
 .contact-box > div { position: relative; z-index: 2; }
 .contact-box > div > p:last-child { max-width: 650px; margin: 20px 0 0; color: #afc1cc; line-height: 1.8; }
 .contact-actions { min-width: 300px; display: flex; flex-direction: column; gap: 18px; }
+.contact-form { position: relative; z-index: 2; display: grid; gap: 18px; padding: 28px; color: var(--navy); background: rgba(255,255,255,.98); border-radius: 14px; box-shadow: 0 22px 55px rgba(0,0,0,.16); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.contact-form label { display: grid; gap: 7px; font-size: 13px; font-weight: 750; }
+.contact-form input:not([type="checkbox"]):not([type="file"]), .contact-form textarea { width: 100%; padding: 12px 13px; color: var(--ink); background: var(--white); border: 1px solid #cbd7dd; border-radius: 7px; outline: 0; font: inherit; font-size: 15px; }
+.contact-form textarea { resize: vertical; min-height: 96px; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,184,200,.14); }
+.contact-form [aria-invalid="true"] { border-color: #c74444 !important; }
+.file-field { position: relative; grid-template-columns: auto 1fr; align-items: center; }
+.file-field > span:first-child { grid-column: 1/-1; }
+.file-field input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.file-button { display: inline-flex; justify-content: center; padding: 11px 15px; color: var(--navy); background: #eaf6f7; border: 1px solid #b9dde1; border-radius: 7px; cursor: pointer; }
+.file-status { color: var(--muted); font-weight: 600; }
+.consent { grid-template-columns: auto 1fr; align-items: start; color: #536570; font-weight: 600 !important; line-height: 1.45; }
+.consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--cyan); }
+.form-trap { position: absolute !important; left: -10000px; }
+.form-submit { display: flex; align-items: center; gap: 20px; }
+.form-submit .button { border: 0; cursor: pointer; color: var(--white); background: var(--cyan); }
+.form-submit .button:disabled { cursor: wait; opacity: .65; transform: none; }
+.form-submit .urgent { margin-left: auto; }
+.form-feedback { display: none; margin: 0 !important; padding: 12px 14px; border-radius: 7px; line-height: 1.5 !important; font-size: 14px; font-weight: 700; }
+.form-feedback.is-visible { display: block; }
+.form-feedback.is-success { color: #116337 !important; background: #e3f7eb; }
+.form-feedback.is-error { color: #8c2525 !important; background: #fdeaea; }
 .button-white { color: var(--navy); background: var(--white); box-shadow: none; }
 .button-white:hover, .button-white:focus-visible { background: #eefcff; }
 .urgent { display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -201,6 +224,11 @@ h1 strong { color: var(--cyan); }
   .comparison { gap: 14px; }
   .comparison-pair { gap: 8px; }
   .contact-box { padding: 38px 26px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .contact-form { padding: 22px 18px; }
+  .file-field { grid-template-columns: 1fr; }
+  .form-submit { align-items: stretch; flex-direction: column; }
+  .form-submit .urgent { margin-left: 0; }
   .footer-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .footer-grid > div { align-items: center; }
   .footer-logo img { width: 248px; left: -45px; top: -39px; }

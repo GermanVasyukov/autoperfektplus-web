@@ -7,8 +7,8 @@
   <title>APplus | PDR opravy promáčklin bez lakování</title>
   <meta name="description" content="Profesionální PDR opravy promáčklin bez lakování. Nezávazný odhad opravy z fotografií zdarma.">
   <link rel="icon" href="images/logo.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=21">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=22">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <header class="header">
@@ -164,15 +164,34 @@
 
     <section class="section contact" id="kontakt">
       <div class="container contact-box">
-        <div>
+        <div class="contact-copy">
           <p class="eyebrow eyebrow-light"><span></span>Odhad opravy zdarma</p>
           <h2>Pošlete nám fotografie.<br>Ozveme se s řešením.</h2>
           <p>Stačí několik snímků poškození, značka vozu a vaše telefonní číslo. Předběžnou cenu a další postup s vámi probereme osobně.</p>
         </div>
-        <div class="contact-actions">
-          <a class="button button-white" href="mailto:info@autoperfektplus.cz">Poslat fotografie e-mailem</a>
-          <a class="urgent" href="tel:+420731473473"><small>Potřebujete poradit hned?</small><strong>+420 731 473 473</strong></a>
-        </div>
+        <form class="contact-form" action="send.php" method="post" enctype="multipart/form-data" novalidate>
+          <div class="form-grid">
+            <label><span>Jméno a příjmení *</span><input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+            <label><span>Telefon *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"></label>
+            <label><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="150"></label>
+            <label><span>Značka a model vozu</span><input name="car" type="text" autocomplete="off" maxlength="100"></label>
+          </div>
+          <label><span>Popis poškození</span><textarea name="message" rows="4" maxlength="1500" placeholder="Kde se promáčklina nachází a jak vznikla?"></textarea></label>
+          <label class="file-field">
+            <span>Fotografie poškození</span>
+            <input name="photos[]" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple>
+            <span class="file-button">Vybrat fotografie</span>
+            <small class="file-status">Až 6 fotografií, každá nejvýše 5 MB</small>
+          </label>
+          <label class="consent"><input name="consent" type="checkbox" value="1" required><span>Souhlasím se zpracováním údajů za účelem vyřízení poptávky. *</span></label>
+          <label class="form-trap" aria-hidden="true">Web<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <input name="form_started_at" type="hidden" value="">
+          <div class="form-submit">
+            <button class="button button-white" type="submit">Odeslat poptávku</button>
+            <a class="urgent" href="tel:+420731473473"><small>Potřebujete poradit hned?</small><strong>+420 731 473 473</strong></a>
+          </div>
+          <p class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
